@@ -2565,8 +2565,8 @@ const unidadesPoliciais = [
             "(81) 3636-5619"
         ],
         "coordenadasDaUnidade": {
-            "latitude": "",
-            "longitude": ""
+            "latitude": "-7.896394",
+            "longitude": "-35.178104"
         }
     },
     {
@@ -3377,14 +3377,14 @@ const unidadesPoliciais = [
     },
     {
         "nomeDaUnidade": "DP 109ª CIRC - CACHOEIRINHA",
-        "enderecoDaUnidade": "Rua Luiz Gonzaga, O Rei do Baião, nº 136, Centro, Cachoeirinha/PE - CEP: 55380-000",
+        "enderecoDaUnidade": "Rua Luiz Gonzaga, nº 134, Centro, Cachoeirinha/PE - CEP: 55380-000",
         "telefoneDaUnidade": [
             "(81) 3742-2910",
             "(81) 3742-2907"
         ],
         "coordenadasDaUnidade": {
-            "latitude": "",
-            "longitude": ""
+            "latitude": "-8.491863",
+            "longitude": "-36.237240"
         }
     },
     {
