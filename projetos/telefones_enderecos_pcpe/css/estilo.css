@@ -90,7 +90,7 @@ figure {
 }
 
 .section-police-unit input { 
-    width: 85%;
+    width: 100%;
     border: 1px solid var(--black);
     border-radius: 3px;
     text-align: center;
@@ -99,8 +99,62 @@ figure {
     padding: 8px 4.8px;
 }
 
+.section-police-unit .buttons {
+    white-space: nowrap;
+}
+
 .section-police-unit input::placeholder {
     color: var(--black);
+}
+
+.resultados-pesquisa {
+    width: 100%;
+    margin-top: 16px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.resultado-item {
+    background: var(--card-background-color);
+    padding: 12px 16px;
+    border: 1px solid var(--gray);
+    border-left: 5px solid var(--blue);
+    margin-bottom: 10px;
+}
+
+.unidade-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.unidade-nome {
+    font-weight: 600;
+    color: var(--black);
+    font-size: 16px;
+}
+
+.btn-selecionar {
+    padding: 8px 12px;
+    border: 1px solid var(--black);
+    border-radius: 3px;
+    background-color: var(--blue);
+    color: var(--white);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-selecionar:hover {
+    background-color: var(--white);
+    color: var(--blue);
+}
+
+.status-msg {
+    text-align: center;
+    color: #555;
+    padding: 20px 10px;
+    font-size: 15px;
 }
 
 .buttons, .botao_copiar {
@@ -121,6 +175,13 @@ figure {
 .buttons:hover, .botao_copiar:hover {
     background-color: var(--white);
     color: var(--blue);
+}
+
+.botao_copiar.copiado,
+.botao_copiar.copiado:hover {
+    background-color: #4CAF50;
+    color: #fff;
+    border: 1px solid var(--black);
 }
 
 

@@ -2,26 +2,70 @@
 import { unidadesPoliciais } from './unidades.js';
 
 // Obtendo referências aos elementos do DOM
-const datalist = document.getElementById('options-list'); // Preencher o datalist com as opções de unidades
-const botaoCarregar = document.getElementById('botao_carregar');
+const inputPesquisa = document.getElementById('search-input');
+const resultadosDiv = document.getElementById('resultados');
+const botaoLimpar = document.getElementById('botao_limpar');
 
-// Iterar sobre a matriz de unidades e adicionar cada nome de unidade ao datalist
-unidadesPoliciais.forEach(unidade => {
-    const option = document.createElement('option');
-    option.value = unidade.nomeDaUnidade;
-    datalist.appendChild(option);
+function executarPesquisa() {
+    const termo = inputPesquisa.value.toLowerCase().trim();
+
+    if (termo === '') {
+        resultadosDiv.innerHTML = '';
+        return;
+    }
+
+    const filtrados = unidadesPoliciais.filter(unidade =>
+        unidade.nomeDaUnidade.toLowerCase().includes(termo)
+    );
+
+    if (filtrados.length === 0) {
+        resultadosDiv.innerHTML = '<div class="status-msg">Nenhuma unidade correspondente encontrada.</div>';
+        return;
+    }
+
+    resultadosDiv.innerHTML = '';
+    filtrados.forEach(unidade => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'resultado-item';
+        itemDiv.innerHTML = `
+            <div class="unidade-container">
+                <div class="unidade-nome">${unidade.nomeDaUnidade}</div>
+                <button class="btn-selecionar" type="button">Carregar</button>
+            </div>
+        `;
+
+        itemDiv.querySelector('.btn-selecionar').addEventListener('click', () => {
+            carregarInformacoesUnidade(unidade.nomeDaUnidade);
+        });
+
+        resultadosDiv.appendChild(itemDiv);
+    });
+}
+
+function limparPesquisaEDados() {
+    inputPesquisa.value = '';
+    resultadosDiv.innerHTML = '';
+    removerBotoesCopiar();
+    removerListaDeTelefones();
+    document.getElementById('nome_da_unidade').textContent = 'Escolha a unidade';
+    document.getElementById('endereco_da_unidade').textContent = 'Escolha a unidade';
+    document.getElementById('cep_da_unidade').textContent = 'Escolha a unidade';
+    document.getElementById('telefones_da_unidade').textContent = 'Escolha a unidade';
+    document.getElementById('latitude_longitude_da_unidade').textContent = 'Escolha a unidade';
+    document.getElementById('map-frame').src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4058240.75215817!2d-39.50934462849578!3d-6.6313021556049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7007c9d931c86c5%3A0x1de0196a93401726!2sPernambuco!5e0!3m2!1spt-BR!2sbr!4v1710516559473!5m2!1spt-BR!2sbr';
+    const boxBotaoCopiarTudoDiv = document.querySelector('.box_botao_copiar_tudo');
+    boxBotaoCopiarTudoDiv.innerHTML = '';
+    boxBotaoCopiarTudoDiv.classList.remove('boxs_resultado');
+    inputPesquisa.focus();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    inputPesquisa.addEventListener('input', executarPesquisa);
+    botaoLimpar.addEventListener('click', limparPesquisaEDados);
 });
 
-// Adicionando evento de clique ao botão carregar
-botaoCarregar.addEventListener('click', function(event) {
-    event.preventDefault();
-    
-    // Chamar a função para carregar as informações da unidade
-    carregarInformacoesUnidade();
-});
-
-// Função para carregar as informações da unidade ao ser clicado o botão ou ao carregar a página
-function carregarInformacoesUnidade() {
+// Função para carregar as informações da unidade selecionada
+function carregarInformacoesUnidade(nomeUnidadeSelecionada) {
     // Remover os botões de cópia existentes
     removerBotoesCopiar();
 
@@ -29,7 +73,7 @@ function carregarInformacoesUnidade() {
     removerListaDeTelefones();
 
     // Obter as informações da unidade selecionada
-    const informacoesUnidade = obterInformacoesUnidadeSelecionada();
+    const informacoesUnidade = obterInformacoesUnidadeSelecionada(nomeUnidadeSelecionada);
 
     // Verificar se as informações da unidade foram retornadas
     if (informacoesUnidade) {
@@ -40,6 +84,8 @@ function carregarInformacoesUnidade() {
         carregarNomeDaUnidade(informacoesUnidade);
         // Carregar o endereço da unidade
         carregarEnderecoDaUnidade(informacoesUnidade);
+        // Carregar o CEP da unidade
+        carregarCepDaUnidade(informacoesUnidade);
         // Carregar os telefones da unidade
         carregarTelefoneDaUnidade(informacoesUnidade);
         // Carregar as coordenadas da unidade
@@ -56,6 +102,9 @@ function carregarInformacoesUnidade() {
         // Chamando a função para adicionar o botão "Copiar" na div box_endereco
         adicionarBotaoCopiar('box_endereco', 'endereco_da_unidade');
 
+        // Chamando a função para adicionar o botão "Copiar" na div box_cep
+        adicionarBotaoCopiar('box_cep', 'cep_da_unidade');
+
         // Chamando a função para adicionar o botão "Copiar" na div box_iframe
         adicionarBotaoCopiar('box_localizacao', 'latitude_longitude_da_unidade');
 
@@ -64,6 +113,8 @@ function carregarInformacoesUnidade() {
 
         // Chamar a função para adicionar o botão "Copiar Todos" na div box_telefone
         adicionarBotaoCopiarTodos();
+
+        document.querySelector('.secao_resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     } else {
         // Se não, exibir a mensagem no console
@@ -84,10 +135,7 @@ function removerListaDeTelefones() {
 
 
 // Função para retornar as informações da unidade selecionada ou "Unidade não encontrada" caso não seja encontrada
-function obterInformacoesUnidadeSelecionada() {
-    // Obter o nome da unidade selecionada
-    const nomeUnidadeSelecionada = document.getElementById('search-input').value;
-
+function obterInformacoesUnidadeSelecionada(nomeUnidadeSelecionada) {
     // Localizar o objeto da unidade selecionada
     const unidadeSelecionada = unidadesPoliciais.find(unidade => unidade.nomeDaUnidade === nomeUnidadeSelecionada);
 
@@ -97,6 +145,7 @@ function obterInformacoesUnidadeSelecionada() {
         const informacoesUnidadeSelecionada = {
             nomeDaUnidade: unidadeSelecionada.nomeDaUnidade,
             enderecoDaUnidade: unidadeSelecionada.enderecoDaUnidade,
+            cepDaUnidade: unidadeSelecionada.cepDaUnidade || '',
             telefoneDaUnidade: unidadeSelecionada.telefoneDaUnidade,
             coordenadasDaUnidade: unidadeSelecionada.coordenadasDaUnidade
         };
@@ -105,7 +154,7 @@ function obterInformacoesUnidadeSelecionada() {
         return informacoesUnidadeSelecionada;
     } else {
         // Se a unidade não for encontrada, imprimir a mensagem no console
-        alert('Digite o nome de uma unidade!');
+        alert('Selecione uma unidade válida!');
         console.log('Unidade não encontrada!');
         // Retornar null para indicar que a unidade não foi encontrada
         return null;
@@ -139,6 +188,21 @@ function carregarEnderecoDaUnidade(informacoesUnidade) {
     } else {
         // Se as informações da unidade não foram fornecidas, limpar o conteúdo do span
         spanEnderecoUnidade.textContent = '';
+    }
+}
+
+// Função para carregar o CEP da unidade no elemento span
+function carregarCepDaUnidade(informacoesUnidade) {
+    // Obter o elemento span com o ID "cep_da_unidade"
+    const spanCepUnidade = document.getElementById('cep_da_unidade');
+
+    // Verificar se as informações da unidade foram fornecidas
+    if (informacoesUnidade) {
+        // Atualizar o conteúdo do span com o CEP da unidade
+        spanCepUnidade.textContent = informacoesUnidade.cepDaUnidade || 'Não informado';
+    } else {
+        // Se as informações da unidade não foram fornecidas, limpar o conteúdo do span
+        spanCepUnidade.textContent = '';
     }
 }
 
@@ -244,7 +308,7 @@ function adicionarBotaoCopiar(nomeDaDiv, idDoSpan) {
     // Adicionar evento de clique ao botão "Copiar"
     copyButton.addEventListener('click', function() {
         // Copiar o texto do span para a área de transferência
-        copiarDados(document.getElementById(idDoSpan));
+        copiarDados(document.getElementById(idDoSpan), copyButton);
     });
 
     // Adicionar o botão "Copiar" após o elemento <p>
@@ -272,7 +336,7 @@ function adicionarBotaoCopiarTelefone(classeUl, classeLi) {
 
         copyButton.addEventListener('click', function() {
             // Copiar apenas o número de telefone para a área de transferência
-            copiarDados(itemLista);
+            copiarDados(itemLista, copyButton);
         });
 
         // Adicionar o botão "Copiar" após o telefone no item da lista
@@ -280,22 +344,45 @@ function adicionarBotaoCopiarTelefone(classeUl, classeLi) {
     });
 }
 
+function mostrarFeedbackCopiado(botao) {
+    if (!botao) return;
+    const textoOriginal = botao.innerHTML;
+    botao.innerHTML = 'Copiado!';
+    botao.classList.add('copiado');
+    setTimeout(() => {
+        botao.innerHTML = textoOriginal;
+        botao.classList.remove('copiado');
+    }, 2000);
+}
 
 //Função para copiar o texto para a área de transferência
-function copiarDados(element) {
+function copiarDados(element, botao) {
     const text = element.textContent.trim();
-    const tempTextArea = document.createElement('textarea');
-    tempTextArea.value = text;
-    document.body.appendChild(tempTextArea);
-    tempTextArea.select();
-    document.execCommand('copy');
-    document.body.removeChild(tempTextArea);
-    alert(`${text} copiado para a área de transferência.`);
+    const executarCopiaFallback = () => {
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = text;
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextArea);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+            .then(() => mostrarFeedbackCopiado(botao))
+            .catch(() => {
+                executarCopiaFallback();
+                mostrarFeedbackCopiado(botao);
+            });
+    } else {
+        executarCopiaFallback();
+        mostrarFeedbackCopiado(botao);
+    }
 }
 
 
 // Função para adicionar o botão "Copiar Todos" após o elemento <p> na div box_telefone
-function adicionarBotaoCopiarTodos(classeUl, classeLi) {
+function adicionarBotaoCopiarTodos() {
     // Obter o elemento <p> dentro da div box_telefone
     const paragraphElement = document.querySelector('.box_telefone p');
 
@@ -316,7 +403,7 @@ function adicionarBotaoCopiarTodos(classeUl, classeLi) {
     // Adicionar evento de clique ao botão "Copiar Todos"
     copyAllButton.addEventListener('click', function() {
          // Copiar todos os números de telefone para a área de transferência
-        copiarTodosOsTelefones('lista_numeros_de_telefones', 'span_numero_de_telefone');
+        copiarTodosOsTelefones('lista_numeros_de_telefones', 'span_numero_de_telefone', copyAllButton);
     });
 
     // Adicionar o botão "Copiar Todos" após o elemento <p> na div box_telefone
@@ -326,7 +413,7 @@ function adicionarBotaoCopiarTodos(classeUl, classeLi) {
 
 
 // Função para copiar todos os números de telefone para a área de transferência
-function copiarTodosOsTelefones(classeUl, classeLi) {
+function copiarTodosOsTelefones(classeUl, classeLi, botao) {
     // Obter todos os elementos de número de telefone
     const numerosTelefone = document.querySelectorAll(`.${classeUl} .${classeLi}`);
 
@@ -339,7 +426,7 @@ function copiarTodosOsTelefones(classeUl, classeLi) {
     });
 
     // Copiar a string de todos os números de telefone para a área de transferência
-    copiarDados({ textContent: todosOsTelefones });
+    copiarDados({ textContent: todosOsTelefones }, botao);
 }
 
 
@@ -367,7 +454,7 @@ function adicionarBotaoCopiarTudo() {
     // Adicionar evento de clique ao botão "Copiar Todos"
     copyAllButton.addEventListener('click', function() {
         // Copiar todos os dados da unidade para a área de transferência
-        copiarTodosOsDados();
+        copiarTodosOsDados(copyAllButton);
     });
 
     // Adicionar o botão "Copiar Todos" à div
@@ -376,10 +463,11 @@ function adicionarBotaoCopiarTudo() {
 
 
 // Função para copiar todos os dados da unidade para a área de transferência
-function copiarTodosOsDados() {
+function copiarTodosOsDados(botao) {
     // Obter todas as informações da unidade
     const nomeDaUnidade = document.getElementById('nome_da_unidade').textContent.trim();
     const enderecoDaUnidade = document.getElementById('endereco_da_unidade').textContent.trim();
+    const cepDaUnidade = document.getElementById('cep_da_unidade').textContent.trim();
     
     // Obter os telefones da unidade e remover o texto "Copiar"
     const telefonesDaUnidade = Array.from(document.querySelectorAll('.lista_numeros_de_telefones .span_numero_de_telefone'))
@@ -389,8 +477,8 @@ function copiarTodosOsDados() {
     const coordenadasDaUnidade = document.getElementById('latitude_longitude_da_unidade').textContent.trim();
 
     // Concatenar todas as informações em uma string
-    const dadosUnidade = `Nome: ${nomeDaUnidade}\nEndereço: ${enderecoDaUnidade}\nTelefones: ${telefonesDaUnidade}\nCoordenadas: ${coordenadasDaUnidade}`;
+    const dadosUnidade = `Nome: ${nomeDaUnidade}\nEndereço: ${enderecoDaUnidade}\nCEP: ${cepDaUnidade}\nTelefones: ${telefonesDaUnidade}\nCoordenadas: ${coordenadasDaUnidade}`;
 
     // Copiar os dados da unidade para a área de transferência
-    copiarDados({ textContent: dadosUnidade });
+    copiarDados({ textContent: dadosUnidade }, botao);
 }

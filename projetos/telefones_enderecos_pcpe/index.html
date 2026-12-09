@@ -18,16 +18,13 @@
         </div>
     </header>
     <main>
-        <form id="search-form" class="formulario largura_da_pagina">
-            <fieldset class="section-police-unit" action="/search" method="get">
-    
-                <input type="search" id="search-input" list="options-list" name="q" placeholder="Pesquise a unidade policial" required>
-                <datalist id="options-list"></datalist>
-    
-                <button type="button" id="botao_carregar" class="buttons">Carregar <i class="fa-solid fa-eye"></i></button>
-    
-            </fieldset>
-        </form>
+        <section class="formulario largura_da_pagina">
+            <div class="section-police-unit">
+                <input type="text" id="search-input" name="q" placeholder="Digite o nome ou parte da unidade policial" autocomplete="off">
+                <button type="button" id="botao_limpar" class="buttons">Limpar</button>
+            </div>
+            <div id="resultados" class="resultados-pesquisa"></div>
+        </section>
 
         <section class="secao_resultado largura_da_pagina">
             <h2>Endereços e Telefones</h2>
@@ -38,6 +35,11 @@
     
             <div class="box_endereco boxs_resultado">
                 <p>Endereço: <span id="endereco_da_unidade">Escolha a unidade</span></p>
+                <!-- <button id="copy-address-button" class="botao_copiar">Copiar <i class="fa-regular fa-copy"></i> </button> -->
+            </div>
+
+            <div class="box_cep boxs_resultado">
+                <p>CEP: <span id="cep_da_unidade">Escolha a unidade</span></p>
                 <!-- <button id="copy-address-button" class="botao_copiar">Copiar <i class="fa-regular fa-copy"></i> </button> -->
             </div>
             
