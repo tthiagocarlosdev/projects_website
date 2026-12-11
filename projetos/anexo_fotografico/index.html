@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anexo Fotográfico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./imagens/images-solid-full.svg" type="image/x-icon">
+</head>
+<body class="sem-fotos">
+
+    <div class="painel-controle">
+        <h2>Anexo Fotográfico</h2>
+        
+        <div class="grupo-inputs">
+            <div class="campo campo-unidade">
+                <label for="input-unidade">Unidade / Título do Local:</label>
+                <input type="text" id="input-unidade" value="" placeholder="Digite para pesquisar a unidade..." autocomplete="off">
+                <div id="resultados-unidade" class="resultados-unidade">
+                    <div class="status-msg">Digite para pesquisar uma unidade.</div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="input-fotos">Adicionar Fotos do Serviço (Múltiplas):</label>
+                <input type="file" id="input-fotos" accept="image/*" multiple>
+            </div>
+        </div>
+
+        <div class="acoes">
+            <button type="button" class="btn-limpar" id="btn-limpar">Limpar Fotos</button>
+            <button type="button" class="btn-imprimir" id="btn-imprimir">Imprimir / Baixar PDF</button>
+        </div>
+    </div>
+
+    <div class="folha-wrapper">
+        <div class="folha-a4">
+            <table class="tabela-relatorio">
+                <thead>
+                    <tr>
+                        <th class="celula-cabecalho">
+                            <div class="cabecalho-unificado">
+                                <div class="cabecalho-logo">
+                                    <img src="imagens/bandeiraPcpeAtual.png" alt="Brasão PCPE">
+                                </div>
+                                
+                                <div class="cabecalho-textos">
+                                    <div class="titulo-principal" contenteditable="true">
+                                        NÚCLEO DA DIRETORIA DE TECNOLOGIA DA<br>
+                                        INFORMAÇÃO NA DINTER 1
+                                    </div>
+                                    <div class="subtitulo-linha1" contenteditable="true">
+                                        Anexo fotográfico - Relatório de Serviços Externos
+                                    </div>
+                                    <div class="subtitulo-linha2" id="texto-unidade" contenteditable="true">
+                                        Unidade Policial
+                                    </div>
+                                </div>
+
+                                <div class="cabecalho-logo">
+                                    <img src="imagens/bandeira_pernambuco.jpg" alt="Bandeira de Pernambuco">
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="celula-corpo">
+                            <div id="container-fotos">
+                                <div class="aviso-vazio">
+                                    Selecione as imagens no painel acima para montar o relatório automaticamente.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="rodape">
+        <p>desenvolvido por <a href="https://tthiagocarlosdev.com.br/" target="_blank" rel="noopener noreferrer">tthiagocarlosdev</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
