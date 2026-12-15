@@ -267,6 +267,7 @@ figure {
     height: 80px;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     flex: 1 1 100%;
@@ -278,50 +279,26 @@ figure {
     height: 100%;
     display: flex;
     flex-direction: row;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
     flex: 1 1 50%;
     padding: 16px 0;
     background-color: var(--blue);
 }
 
-.boxTextoRodape span {
+.boxTextoRodape a {
     font-weight: bold;
-}
-
-.boxLinksSocialMedia {
-    background-color: var(--blue);
-    list-style: none;
-    height: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    flex: 1 1 50%;
-    gap: 10px;
-    padding: 16px 8px;
-}
-
-.buttonsSocialMedia {
-    cursor: pointer;
-    width: 4rem;
-    height: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     text-decoration: none;
-    padding: 1rem;
-    background-color: var(--blue);
     color: var(--white);
-    border-radius: 5px;
-    box-shadow: var(--black) 0.2rem 0.2rem 0.5rem;
+    padding: 8px;
+    border-radius: 3px;
 }
 
-
-.buttonsSocialMedia:hover {
-    background-color: var(--green);
-    color: var(--white);
+.boxTextoRodape a:hover {
+    background-color: var(--white);
+    color: var(--blue);
 }
+
 
 /* media  media  media  media  media  media  media  media  media  media  media */
 /* media  media  media  media  media  media  media  media  media  media  media */
@@ -447,24 +424,6 @@ figure {
         height: 350px;
     }
 
-    /* FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER  */
-    .rodape {
-        flex-wrap: wrap;
-    }
-
-    .boxTextoRodape {
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .boxLinksSocialMedia {
-        justify-content: center;
-        align-items: start;
-    }
-
-    .buttonsSocialMedia {
-        min-width: 64px;
-    }
 }
 
 
@@ -552,23 +511,4 @@ figure {
         height: 300px;
     }
 
-
-    /* FOOTER FOOTER FOOTER FOOTER FOOTER FOOTER  */
-    .rodape {
-        flex-wrap: wrap;
-    }
-
-    .boxTextoRodape {
-        justify-content: center;
-        align-items: center;
-    }
-    
-    .boxLinksSocialMedia {
-        justify-content: center;
-        align-items: start;
-    }
-
-    .buttonsSocialMedia {
-        padding: 12px 18px;
-    }
 }
