@@ -5,7 +5,8 @@ Aplicação web (HTML, CSS e JavaScript puro) para montar **Anexos Fotográficos
 ## Funcionalidades
 
 - **Padrão A4 para impressão/PDF:** Folha A4 (`210mm`) com margens de `2,54 cm` (`@page`) e layout limpo na impressão (`@media print`).
-- **Cabeçalho institucional:** Brasão PCPE e bandeira de Pernambuco, com títulos editáveis e unidade exibida no cabeçalho.
+- **Cabeçalho institucional:** Brasão PCPE e bandeira de Pernambuco, com títulos editáveis, unidade exibida no cabeçalho e data do atendimento por extenso abaixo da unidade (ex.: `Quinta-feira, 17 de dezembro de 2026 às 16:40`), registrada quando a primeira foto é adicionada.
+- **Controles condicionais:** Os botões **Limpar Fotos** e **Imprimir / Baixar PDF** aparecem somente quando há fotos adicionadas.
 - **Busca de unidade (autocomplete):** O campo "Unidade / Título do Local" pesquisa no `dados.json` (base de unidades) e preenche o título ao selecionar/digitar.
 - **Repetição do cabeçalho na impressão:** O cabeçalho é repetido no topo das páginas quando há várias fotos.
 - **Ordenação por orientação:** Fotos em **paisagem** são agrupadas antes das fotos em **retrato**.

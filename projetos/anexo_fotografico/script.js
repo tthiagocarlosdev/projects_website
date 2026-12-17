@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const inputUnidade = document.getElementById('input-unidade');
     const textoUnidade = document.getElementById('texto-unidade');
+    const textoData = document.getElementById('texto-data');
     const resultadosUnidade = document.getElementById('resultados-unidade');
     const inputFotos = document.getElementById('input-fotos');
     const containerFotos = document.getElementById('container-fotos');
@@ -9,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let listaImagens = [];
     let bancoDados = [];
+    let dataAtendimento = null;
 
     async function carregarDados() {
         try {
@@ -152,9 +154,29 @@ document.addEventListener('DOMContentLoaded', () => {
         return grupoDiv;
     }
 
+    function formatarDataAtual() {
+        const formatada = new Intl.DateTimeFormat('pt-BR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        }).format(new Date());
+        return formatada.charAt(0).toUpperCase() + formatada.slice(1);
+    }
+
     // Renderiza paisagens primeiro e retratos em um novo bloco abaixo
     function atualizarEstadoPagina() {
-        document.body.classList.toggle('sem-fotos', listaImagens.length === 0);
+        const temFotos = listaImagens.length > 0;
+        document.body.classList.toggle('sem-fotos', !temFotos);
+
+        if (temFotos && !dataAtendimento) {
+            dataAtendimento = formatarDataAtual();
+        } else if (!temFotos) {
+            dataAtendimento = null;
+        }
+        textoData.textContent = dataAtendimento || '';
     }
 
     function renderizarFotos() {
