@@ -33,6 +33,7 @@
     --background-box-model:rgb(68, 103, 246);
     --modal-button: rgb(242, 129, 129);
     --modal-button-hover: rgb(0, 128, 0);
+    --close-button: rgb(230, 17, 17);
   }
 
 * {
@@ -95,6 +96,7 @@ body {
     margin-top: 2rem;
     margin-bottom: 3rem;
     margin-left: 2rem;
+    box-shadow: var(--black) 0.2rem 0.2rem 0.5rem;
 
     display: flex;
     align-items: center;
@@ -116,7 +118,8 @@ body {
 }
   
 .buttonLinks:hover {
-    background-color: var(--modal-button-hover)
+    background-color: var(--white);
+    color:var(--dark-blue);
 }
 
 .imagensButton {
@@ -141,7 +144,7 @@ body {
     flex: 1 1 21.875rem;
     display: flex;
     flex-direction: row;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
     padding: 1rem;
 }
@@ -150,46 +153,20 @@ body {
     font-size: 1.3rem;
 }
 
-.footerTitle span {
-    font-weight: bold;
-    font-size: 1.2rem;
-}
-
-.linksSocialMedia {
-    list-style: none;
-    flex: 1 1 21.875rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1rem;
-}
-
-.buttonsSocialMedia {
-    cursor: pointer;
-    width: 5rem;
-    height: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.footerTitle a {
+    font-size: 1.3rem;
     text-decoration: none;
-    font-weight: 700;
-    padding: 1rem;
-    background-color: var(--blue);
+    padding: 4px 6px;
+    font-weight: bold;
     color: var(--white);
     border-radius: 5px;
-    box-shadow: var(--black) 0.2rem 0.2rem 0.5rem;
 }
 
-.buttonsSocialMedia:hover {
-    background-color: var(--modal-button-hover);
-    color: var(--white-color);
+.footerTitle a:hover {
+    background-color: white;
+    color: var(--blue);
 }
 
-.fa-brands, .fa-solid {
-	font-size: 1.5rem;
-}
 
 /*MODAL MODAL MODAL MODAL MODAL MODAL MODAL MODAL MODAL MODAL MODAL MODAL */
 .modal {
@@ -258,7 +235,7 @@ body {
 }
 
 .modal .box-modal .header-modal .botton_close_modal:hover {
-    background-color: var(--modal-button-hover);
+    background-color: var(--close-button);
 }
 
 
