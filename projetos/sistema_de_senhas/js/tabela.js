@@ -3,9 +3,12 @@ let nomeDoArquivo;
 const janelaDialog = document.getElementById("modal");
 
 window.onload = function(){
-    senhasData = JSON.parse(sessionStorage.getItem('senhasData'));
+    senhasData = JSON.parse(sessionStorage.getItem('senhasData')) || { senhas: [] };
+    if (!Array.isArray(senhasData.senhas)) {
+        senhasData.senhas = [];
+    }
     console.log(senhasData);
-    nomeDoArquivo = sessionStorage.getItem('nomeDoArquivo');
+    nomeDoArquivo = (sessionStorage.getItem('nomeDoArquivo') || 'senhas').replace(/(_\d{2}-\d{2}-\d{4}_\d{2}-\d{2})+$/, '');
     console.log(`NomeArquivo: ${nomeDoArquivo}`);
     listaSistemas(senhasData.senhas);
     renderTable();
@@ -38,6 +41,39 @@ function abrirModal(){
     janelaDialog.showModal();
 };
 
+function exibirSistema(sistema) {
+    if (!sistema) return;
+
+    // Atualizar a UI com as informações do sistema
+    document.getElementById('linkSistema').href = sistema.endereco || '#';
+    document.getElementById('nome-do-sistema-dialog').textContent = sistema.nomeDoSistema || '';
+    document.getElementById('login').textContent = sistema.login || '';
+    document.getElementById('senha').textContent = sistema.senha || '';
+
+    // Remover botões "Copiar" existentes antes de adicionar novos
+    removerBotoesCopiar();
+
+    // Adicionar botões "Copiar" 
+    if ((sistema.login || '').length !== 0) {
+        adicionarBotaoCopiar('login_sistema');
+    }
+    if ((sistema.senha || '').length !== 0) {
+        adicionarBotaoCopiar('senha_sistema');
+    }
+
+    renderizarOutros(sistema.outros || { outrosNomes: [], outrosSenhas: [] });
+    abrirModal();
+}
+
+function abrirSistema(index) {
+    const sistema = (senhasData.senhas || [])[index];
+    if (!sistema) {
+        alert("Sistema não encontrado.");
+        return;
+    }
+    exibirSistema(sistema);
+}
+
 // Função para buscar o sistema
 function buscarSistema() {
     if (!senhasData) {
@@ -52,37 +88,13 @@ function buscarSistema() {
     }
 
     // Procurar pelo sistema na lista de senhas
-    const sistema = senhasData.senhas.find(s => s.nomeDoSistema.toLowerCase() === nomeDoSistema);
-    console.log(sistema);
-
+    const sistema = (senhasData.senhas || []).find(s => (s.nomeDoSistema || '').toLowerCase() === nomeDoSistema);
     if (!sistema) {
         alert("Sistema não encontrado.");
         return;
     }
 
-    // Atualizar a UI com as informações do sistema
-    document.getElementById('linkSistema').href = sistema.endereco;
-    document.getElementById('nome-do-sistema-dialog').textContent = sistema.nomeDoSistema;
-    document.getElementById('login').textContent = sistema.login;
-    document.getElementById('senha').textContent = sistema.senha;
-    
-    console.log(verificarConteudoOutros(sistema));
-
-    // Remover botões "Copiar" existentes antes de adicionar novos
-    removerBotoesCopiar();
-
-    // Adicionar botões "Copiar" 
-    if ( sistema.login.length !== 0 ) {
-        adicionarBotaoCopiar('login_sistema');
-    };
-    if ( sistema.senha.length !== 0 ) {
-        adicionarBotaoCopiar('senha_sistema');
-    };
-
-    renderizarOutros(sistema.outros);
-
-    console.log("Buscar sistema!");
-    abrirModal();  
+    exibirSistema(sistema);
 }
 
 function renderizarOutros(outros) {
@@ -208,12 +220,28 @@ function salvarArquivo(){
 // Função para renderizar a tabela com os nomes dos sistemas em ordem alfabética
 function renderTable() {
     const tableBody = document.querySelector('#sistemasTable tbody');
-    const sistemasOrdenados = senhasData.senhas.sort((a, b) => a.nomeDoSistema.localeCompare(b.nomeDoSistema));
-    sistemasOrdenados.forEach(sistema => {
+    tableBody.innerHTML = '';
+    const lista = Array.isArray(senhasData.senhas) ? senhasData.senhas : [];
+    const sistemasOrdenados = [...lista]
+        .map((sistema, indexOriginal) => ({ sistema, indexOriginal }))
+        .sort((a, b) => (a.sistema.nomeDoSistema || '').localeCompare(b.sistema.nomeDoSistema || ''));
+
+    sistemasOrdenados.forEach(({ sistema, indexOriginal }) => {
         const row = document.createElement('tr');
-        const cell = document.createElement('td');
-        cell.textContent = sistema.nomeDoSistema;
-        row.appendChild(cell);
+
+        const nomeCell = document.createElement('td');
+        nomeCell.textContent = sistema.nomeDoSistema || '';
+
+        const acaoCell = document.createElement('td');
+        acaoCell.classList.add('coluna-acao');
+        const botaoCarregar = document.createElement('button');
+        botaoCarregar.textContent = 'Carregar';
+        botaoCarregar.classList.add('buttons');
+        botaoCarregar.addEventListener('click', () => abrirSistema(indexOriginal));
+        acaoCell.appendChild(botaoCarregar);
+
+        row.appendChild(nomeCell);
+        row.appendChild(acaoCell);
         tableBody.appendChild(row);
     });
 };

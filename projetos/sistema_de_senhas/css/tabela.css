@@ -71,6 +71,15 @@ th {
     font-size: 24px;
 }
 
+.coluna-acao {
+    width: 180px;
+    text-align: center;
+}
+
+.coluna-acao .buttons {
+    margin: 0;
+}
+
 #section-botao-voltar{
     display: none;
     width: 100%;

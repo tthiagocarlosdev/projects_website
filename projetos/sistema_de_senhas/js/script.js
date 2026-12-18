@@ -17,7 +17,7 @@ function escolherArquivo() {
 function pegarNomeArquivo(arquivoDeInput) {
     const nomeDoArquivoComExtensao = arquivoDeInput.files[0].name;
     const nomeDoArquivo = nomeDoArquivoComExtensao.substring(0, nomeDoArquivoComExtensao.lastIndexOf('.'));
-    return nomeDoArquivo;
+    return nomeDoArquivo.replace(/(_\d{2}-\d{2}-\d{4}_\d{2}-\d{2})+$/, '');
 }
 
 
@@ -45,6 +45,8 @@ function carregarTabela() {
 };
 
 function criarArquivo(){
-    sessionStorage.setItem('senhasData', JSON.stringify(senhasData));
-    window.location.href = './pages/tabela.html';
+    const novoArquivo = { senhas: [] };
+    sessionStorage.setItem('senhasData', JSON.stringify(novoArquivo));
+    sessionStorage.setItem('nomeDoArquivo', 'senhas_novo');
+    window.location.href = './pages/editar.html';
 };

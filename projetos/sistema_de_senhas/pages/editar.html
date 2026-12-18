@@ -10,67 +10,72 @@
     <link rel="shortcut icon" href="../img/key-solid.svg" type="image/x-icon">
 </head>
 <body>
-    <header class="displayFlexCenterCenter">
+    <header class="display-flex-center-center">
         <h1>Sistema de Senhas</h1>
     </header>
 
     <main>
-        <section id="section-sub-titulo" class="largura-da-pagina displayFlexCenterCenter">
+        <section id="section-sub-titulo" class="largura-da-pagina display-flex-center-center">
             <h2>Editar Senhas</h2>
+            <div class="box-botoes-topo display-flex-center-center">
+                <button class="buttons" type="button" onclick="window.location.href='../index.html'">Início</button>
+                <button class="buttons" type="button" onclick="window.location.href='tabela.html'">Tabela</button>
+            </div>
         </section>
 
-        <section id="section-formulario" class="largura-da-pagina displayFlexCenterCenter">
+        <section id="section-formulario" class="largura-da-pagina display-flex-center-center">
             <!-- Formulário para edição e adição de sistemas -->
-            <form id="sistemaForm" class="displayFlexCenterCenter">
-                <div class="box-form-input displayFlexCenterCenter">
+            <form id="sistemaForm" class="display-flex-center-center">
+                <div class="box-form-input display-flex-center-center">
                     <label for="nomeDoSistema">Nome do Sistema:</label>
-                    <input type="text" class="input-form-editar" id="nomeDoSistema" name="nomeDoSistema" required><br><br>
+                    <input type="text" class="input-form-editar" id="nomeDoSistema" name="nomeDoSistema" required>
                 </div>
 
-                <div class="box-form-input displayFlexCenterCenter">
+                <div class="box-form-input display-flex-center-center">
                     <label for="endereco">Endereço:</label>
-                    <input type="url" class="input-form-editar" id="endereco" name="endereco" required><br><br>
+                    <input type="url" class="input-form-editar" id="endereco" name="endereco" required>
                 </div>
 
-                <div class="box-form-input displayFlexCenterCenter">
+                <div class="box-form-input display-flex-center-center">
                     <label for="login">Login:</label>
-                    <input type="text" class="input-form-editar" id="login" name="login" required><br><br>
+                    <input type="text" class="input-form-editar" id="login" name="login" required>
                 </div>
 
-                <div class="box-form-input displayFlexCenterCenter">
+                <div class="box-form-input display-flex-center-center">
                     <label for="senha">Senha:</label>
-                    <input type="text" class="input-form-editar" id="senha" name="senha" required><br><br>
+                    <input type="text" class="input-form-editar" id="senha" name="senha" required>
                 </div>
 
-                <div class="box-form-input displayFlexCenterCenter">
+                <div class="box-form-input display-flex-center-center">
                     <label for="outrosNomes">Outros Nomes (separados por vírgula):</label>
-                    <input type="text" class="input-form-editar" id="outrosNomes" name="outrosNomes"><br><br>
+                    <input type="text" class="input-form-editar" id="outrosNomes" name="outrosNomes">
                 </div>
 
-                <div class="box-form-input displayFlexCenterCenter">
+                <div class="box-form-input display-flex-center-center">
                     <label for="outrosSenhas">Outros Senhas (separados por vírgula):</label>
-                    <input type="text" class="input-form-editar" id="outrosSenhas" name="outrosSenhas"><br><br>
+                    <input type="text" class="input-form-editar" id="outrosSenhas" name="outrosSenhas">
                 </div>
 
-                <div class="box-botao-form displayFlexCenterCenter">
-                    <button class="button" type="submit">Salvar Sistema</button>
+                <div class="box-botao-form display-flex-center-center">
+                    <button class="buttons" type="submit">Salvar Sistema</button>
+                    <button class="buttons" type="button" id="cancelarEdicao">Cancelar</button>
                 </div>
                 
             </form>
         </section>
 
-        <section id="lista-de-sistema" class="largura-da-pagina displayFlexCenterCenter">
+        <section id="lista-de-sistema" class="largura-da-pagina display-flex-center-center">
             <h2>Lista de Sistemas</h2>
-            <ol id="sistemasList" class="displayFlexCenterCenter"></ol>
+            <ol id="sistemasList" class="display-flex-center-center"></ol>
 
             <div class="box-botao-baixar">
-                <button class="button" id="downloadJson">Baixar JSON Atualizado</button>
+                <button class="buttons" id="downloadJson">Baixar JSON Atualizado</button>
             </div>
         </section>
 
     </main>
 
-    <footer class="displayFlexCenterCenter">
+    <footer class="display-flex-center-center">
         <p>Desenvolvido por tthiagocarlosdev</p>
     </footer>
     <script src="../js/editar.js"></script>

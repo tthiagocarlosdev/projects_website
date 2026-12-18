@@ -1,7 +1,12 @@
 let senhasData;
+let nomeDoArquivo;
 
 window.onload = function(){
-    senhasData = JSON.parse(sessionStorage.getItem('senhasData'));
+    senhasData = JSON.parse(sessionStorage.getItem('senhasData')) || { senhas: [] };
+    if (!Array.isArray(senhasData.senhas)) {
+        senhasData.senhas = [];
+    }
+    nomeDoArquivo = (sessionStorage.getItem('nomeDoArquivo') || 'senhas').replace(/(_\d{2}-\d{2}-\d{4}_\d{2}-\d{2})+$/, '');
     console.log(senhasData);
     renderizarSistemas();
 };
@@ -15,43 +20,57 @@ function renderizarSistemas() {
 
     senhasData.senhas.forEach((sistema, index) => {
         const li = document.createElement('li');
-        li.textContent = sistema.nomeDoSistema;
+
+        const nome = document.createElement('span');
+        nome.textContent = sistema.nomeDoSistema || '(sem nome)';
 
         li.classList.add('sistema-item');
-        li.classList.add('displayFlexCenterCenter');
+        li.classList.add('display-flex-center-center');
 
         // Botão de editar
         const editButton = document.createElement('button');
         editButton.textContent = 'Editar';
-        editButton.classList.add('button');
+        editButton.classList.add('buttons');
         editButton.addEventListener('click', () => preencherFormulario(index));
-        li.appendChild(editButton);
 
         // Botão de excluir
         const deleteButton = document.createElement('button');
         deleteButton.textContent = 'Excluir';
-        deleteButton.classList.add('button');
+        deleteButton.classList.add('buttons');
         deleteButton.addEventListener('click', () => excluirSistema(index));
-        li.appendChild(deleteButton);
 
+        const acoes = document.createElement('div');
+        acoes.classList.add('acoes-sistema');
+        acoes.appendChild(editButton);
+        acoes.appendChild(deleteButton);
+
+        li.appendChild(nome);
+        li.appendChild(acoes);
         listaSistemas.appendChild(li);
     });
 }
 
 function preencherFormulario(index) {
     const sistema = senhasData.senhas[index];
-    document.getElementById('nomeDoSistema').value = sistema.nomeDoSistema;
-    document.getElementById('endereco').value = sistema.endereco;
-    document.getElementById('login').value = sistema.login;
-    document.getElementById('senha').value = sistema.senha;
-    document.getElementById('outrosNomes').value = sistema.outros.outrosNomes.join(', ');
-    document.getElementById('outrosSenhas').value = sistema.outros.outrosSenhas.join(', ');
+    document.getElementById('nomeDoSistema').value = sistema.nomeDoSistema || '';
+    document.getElementById('endereco').value = sistema.endereco || '';
+    document.getElementById('login').value = sistema.login || '';
+    document.getElementById('senha').value = sistema.senha || '';
+    const outros = sistema.outros || { outrosNomes: [], outrosSenhas: [] };
+    document.getElementById('outrosNomes').value = Array.isArray(outros.outrosNomes) ? outros.outrosNomes.join(', ') : '';
+    document.getElementById('outrosSenhas').value = Array.isArray(outros.outrosSenhas) ? outros.outrosSenhas.join(', ') : '';
     document.getElementById('sistemaForm').dataset.index = index;
 }
 
 function excluirSistema(index) {
     senhasData.senhas.splice(index, 1);
+    persistirDados();
     renderizarSistemas();
+}
+
+function persistirDados() {
+    sessionStorage.setItem('senhasData', JSON.stringify(senhasData));
+    sessionStorage.setItem('nomeDoArquivo', nomeDoArquivo);
 }
 
 document.getElementById('sistemaForm').addEventListener('submit', function(event) {
@@ -59,13 +78,13 @@ document.getElementById('sistemaForm').addEventListener('submit', function(event
     const index = this.dataset.index;
 
     const sistemaAtualizado = {
-        nomeDoSistema: document.getElementById('nomeDoSistema').value,
-        endereco: document.getElementById('endereco').value,
-        login: document.getElementById('login').value,
-        senha: document.getElementById('senha').value,
+        nomeDoSistema: document.getElementById('nomeDoSistema').value.trim(),
+        endereco: document.getElementById('endereco').value.trim(),
+        login: document.getElementById('login').value.trim(),
+        senha: document.getElementById('senha').value.trim(),
         outros: {
-            outrosNomes: document.getElementById('outrosNomes').value.split(',').map(nome => nome.trim()),
-            outrosSenhas: document.getElementById('outrosSenhas').value.split(',').map(senha => senha.trim())
+            outrosNomes: document.getElementById('outrosNomes').value.split(',').map(nome => nome.trim()).filter(Boolean),
+            outrosSenhas: document.getElementById('outrosSenhas').value.split(',').map(senha => senha.trim()).filter(Boolean)
         }
     };
 
@@ -77,18 +96,37 @@ document.getElementById('sistemaForm').addEventListener('submit', function(event
 
     this.reset(); // Resetar o formulário
     delete this.dataset.index;
+    persistirDados();
     renderizarSistemas();
     console.log(senhasData);
 });
 
-document.getElementById('downloadJson').addEventListener('click', function() {
+function gerarDataAtual() {
+    const now = new Date();
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = String(now.getFullYear());
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    return `_${day}-${month}-${year}_${hours}-${minutes}`;
+}
+
+function baixarJson() {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(senhasData, null, 2));
     const downloadAnchorNode = document.createElement('a');
+    const dataAtual = gerarDataAtual();
     downloadAnchorNode.setAttribute("href", dataStr);
-    downloadAnchorNode.setAttribute("download", "senhas_atualizado.json");
+    downloadAnchorNode.setAttribute("download", `${nomeDoArquivo}${dataAtual}.json`);
     document.body.appendChild(downloadAnchorNode);
     downloadAnchorNode.click();
     downloadAnchorNode.remove();
+}
+
+document.getElementById('downloadJson').addEventListener('click', baixarJson);
+document.getElementById('cancelarEdicao').addEventListener('click', function() {
+    const form = document.getElementById('sistemaForm');
+    form.reset();
+    delete form.dataset.index;
 });
 
 // Renderizar a lista de sistemas ao carregar a página
